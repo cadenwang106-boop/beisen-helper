@@ -68,7 +68,7 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.19';
+  const VERSION = '1.0.20';
   let updateInfo = null;
   function render(status) {
     if (!badge) {
@@ -230,7 +230,8 @@
           if (r.top < 60 && r.width > 0 && r.width < 200) headerDone = true;
         }
       }
-      const doneByHeader = !study && startBtn0 && headerDone;
+      // 页眉「已完成」即学满（视频类课件没有「立即学习」按钮，不能拿它当条件）
+      const doneByHeader = !study && headerDone;
       if (doneByTime || doneByHeader) {
         if (!finishedSince) finishedSince = Date.now();
         if (nextBtn && Date.now() - finishedSince > 6000) {
@@ -252,8 +253,8 @@
         }
         return;
       }
-      // 4) 停在目录页没在计时：点继续学习重开播放页
-      if (!study && /上次学到这里/.test(text)) {
+      // 4) 停在目录页没在计时：点继续学习重开播放页（播放页里不点，避免反复重开当前节）
+      if (!study && !activeChapter && /上次学到这里/.test(text)) {
         if (ready('resume', 90000)) click(findByText(['继续学习']), '继续学习（重开播放页）');
       }
     } catch (e) {
