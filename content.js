@@ -86,10 +86,10 @@
       badge.appendChild(a);
     }
   }
-  // 版本检查：查 GitHub 仓库的 version.json（jsDelivr 加速优先，raw 兜底），有新版在小窗提示下载
+  // 版本检查：查 GitHub 仓库的 version.json（gh-proxy 加速优先，raw 兜底），有新版在小窗提示下载
   async function checkUpdate() {
     const urls = [
-      'https://cdn.jsdelivr.net/gh/cadenwang106-boop/beisen-helper@main/version.json',
+      'https://gh-proxy.com/https://raw.githubusercontent.com/cadenwang106-boop/beisen-helper/main/version.json',
       'https://raw.githubusercontent.com/cadenwang106-boop/beisen-helper/main/version.json',
     ];
     for (const u of urls) {
