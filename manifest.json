@@ -1,0 +1,29 @@
+{
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://cloud.italent.cn/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "在北森学习页按文字认按钮：点立即学习/防挂机继续学习，学满点下一个，视频设2倍速。只在 cloud.italent.cn 运行。",
+  "host_permissions": [
+    "https://cloud.italent.cn/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "manifest_version": 3,
+  "name": "北森刷课助手（管家）",
+  "permissions": [
+    "tabs"
+  ],
+  "version": "1.0.18"
+}
