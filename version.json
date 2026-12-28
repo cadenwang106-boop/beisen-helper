@@ -1,5 +1,5 @@
 {
-  "version": "1.0.18",
+  "version": "1.0.19",
   "download": "https://gh-proxy.com/https://raw.githubusercontent.com/cadenwang106-boop/beisen-helper/main/beisen-helper.zip",
-  "notes": "防挂机弹窗按位置点；新节秒数时长可读；带版本检查提醒"
+  "notes": "小窗可拖动并记住位置"
 }

@@ -68,12 +68,34 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.18';
+  const VERSION = '1.0.19';
   let updateInfo = null;
   function render(status) {
     if (!badge) {
       badge = document.createElement('div');
-      badge.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:12px/1.6 sans-serif;padding:8px 10px;border-radius:8px;max-width:320px;pointer-events:none;white-space:pre-line';
+      badge.title = '按住可拖动';
+      badge.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(20,24,32,.88);color:#fff;font:12px/1.6 sans-serif;padding:8px 10px;border-radius:8px;max-width:320px;white-space:pre-line;cursor:move;user-select:none';
+      try {
+        const pos = JSON.parse(localStorage.getItem('beisen-helper-pos') || 'null');
+        if (pos && pos.left >= 0 && pos.top >= 0) { badge.style.left = pos.left + 'px'; badge.style.top = pos.top + 'px'; badge.style.bottom = 'auto'; }
+      } catch (e) { /* 忽略 */ }
+      badge.addEventListener('mousedown', (e) => {
+        if (e.target.tagName === 'A') return;
+        const r = badge.getBoundingClientRect();
+        const dx = e.clientX - r.left, dy = e.clientY - r.top;
+        const move = (ev) => {
+          const left = Math.max(0, Math.min(innerWidth - 60, ev.clientX - dx));
+          const top = Math.max(0, Math.min(innerHeight - 30, ev.clientY - dy));
+          badge.style.left = left + 'px'; badge.style.top = top + 'px'; badge.style.bottom = 'auto';
+        };
+        const up = () => {
+          removeEventListener('mousemove', move); removeEventListener('mouseup', up);
+          const r2 = badge.getBoundingClientRect();
+          try { localStorage.setItem('beisen-helper-pos', JSON.stringify({ left: r2.left, top: r2.top })); } catch (err) { /* 忽略 */ }
+        };
+        addEventListener('mousemove', move); addEventListener('mouseup', up);
+        e.preventDefault();
+      });
       document.documentElement.appendChild(badge);
     }
     badge.textContent = '北森助手 v' + VERSION + ' 运行中' + (status ? '｜' + status : '') + (log.length ? '\n' + log.join('\n') : '');
