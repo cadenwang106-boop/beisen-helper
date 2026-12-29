@@ -4,11 +4,11 @@ chrome.tabs.onCreated.addListener((tab) => {
   if (!tab.openerTabId) return;
   chrome.tabs.get(tab.openerTabId, (opener) => {
     if (chrome.runtime.lastError || !opener || !opener.url) return;
-    if (!opener.url.includes('cloud.italent.cn')) return;
+    if (!opener.url.includes('italent.cn')) return;
     setTimeout(() => {
       chrome.tabs.get(tab.id, (created) => {
         if (chrome.runtime.lastError || !created || !created.url) return;
-        if (!/^https?:/.test(created.url) || created.url.includes('cloud.italent.cn')) return;
+        if (!/^https?:/.test(created.url) || created.url.includes('italent.cn')) return;
         chrome.tabs.update(opener.id, { active: true }, () => void chrome.runtime.lastError);
         if (opener.windowId) chrome.windows.update(opener.windowId, { focused: true }, () => void chrome.runtime.lastError);
       });

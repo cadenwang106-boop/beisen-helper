@@ -68,7 +68,7 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.20';
+  const VERSION = '1.0.21';
   let updateInfo = null;
   function render(status) {
     if (!badge) {

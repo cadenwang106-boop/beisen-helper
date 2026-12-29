@@ -9,14 +9,14 @@
         "content.js"
       ],
       "matches": [
-        "https://cloud.italent.cn/*"
+        "https://*.italent.cn/*"
       ],
       "run_at": "document_idle"
     }
   ],
-  "description": "在北森学习页按文字认按钮：点立即学习/防挂机继续学习，学满点下一个，视频设2倍速。只在 cloud.italent.cn 运行。",
+  "description": "在北森学习页按文字认按钮：点立即学习/防挂机继续学习，学满点下一个，视频设2倍速。只在 italent.cn 运行。",
   "host_permissions": [
-    "https://cloud.italent.cn/*",
+    "https://*.italent.cn/*",
     "https://gh-proxy.com/*",
     "https://raw.githubusercontent.com/*"
   ],
@@ -25,5 +25,5 @@
   "permissions": [
     "tabs"
   ],
-  "version": "1.0.20"
+  "version": "1.0.21"
 }
