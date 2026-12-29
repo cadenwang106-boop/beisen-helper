@@ -68,7 +68,7 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.22';
+  const VERSION = '1.0.23';
   let updateInfo = null;
   function render(status) {
     if (!isTop && !document.querySelector('.active-course-ware')) return;
@@ -168,7 +168,7 @@
         + ' 下一个:' + (findByText(['下一个']) ? '有' : '无')
         + ' 已完成:' + (findByText(['已完成']) ? '有' : '无')
         + (activeChapter ? '｜当前:' + activeChapter.slice(0, 24) : '')
-        + (!study ? '\n页眉:' + [...new Set(docs().slice(1).flatMap((d) => [...d.querySelectorAll('div, span')].filter((el) => { const r = el.getBoundingClientRect(); const t = (el.innerText || '').replace(/\s+/g, ' ').trim(); return r.top < 80 && r.width > 30 && r.width < 600 && t.length >= 2 && t.length <= 40; }).map((el) => (el.innerText || '').replace(/\s+/g, ' ').trim())))].slice(0, 8).join(' / ') : ''));
+        + (!study ? '\n诊断:' + location.hostname + (isTop ? '(顶)' : '(框)') + ' docs=' + docs().map((d) => { try { return d.location.hostname; } catch (e) { return '?'; } }).join(',') + ' 片段=' + (text.match(/.{0,10}学习时长.{0,30}/s) || ['无'])[0].replace(/\s+/g, ' ') : ''));
 
       const activeEl = docs().map((d) => d.querySelector('.active-course-ware')).find(Boolean);
       const activeText = activeEl ? (activeEl.innerText || '').replace(/\s+/g, ' ').trim() : null;
