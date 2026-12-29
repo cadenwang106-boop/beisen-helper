@@ -1,5 +1,5 @@
 {
-  "version": "1.0.23",
+  "version": "1.0.24",
   "download": "https://gh-proxy.com/https://raw.githubusercontent.com/cadenwang106-boop/beisen-helper/main/beisen-helper.zip",
-  "notes": "诊断跨域播放页时长读取"
+  "notes": "递归读取嵌套播放框学习时长"
 }

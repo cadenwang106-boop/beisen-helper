@@ -24,10 +24,17 @@
     render();
   }
   function docs() {
-    const out = [document];
-    document.querySelectorAll('iframe').forEach((f) => {
-      try { if (f.contentDocument && f.contentDocument.body) out.push(f.contentDocument); } catch (e) { /* 跨域子页跳过 */ }
-    });
+    const out = [];
+    const seen = new Set();
+    const walk = (doc, depth) => {
+      if (!doc || seen.has(doc) || depth > 4) return;
+      seen.add(doc);
+      out.push(doc);
+      doc.querySelectorAll('iframe').forEach((f) => {
+        try { if (f.contentDocument && f.contentDocument.body) walk(f.contentDocument, depth + 1); } catch (e) { /* 跨域子页跳过 */ }
+      });
+    };
+    walk(document, 0);
     return out;
   }
   function visible(el) {
@@ -68,7 +75,7 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.23';
+  const VERSION = '1.0.24';
   let updateInfo = null;
   function render(status) {
     if (!isTop && !document.querySelector('.active-course-ware')) return;
