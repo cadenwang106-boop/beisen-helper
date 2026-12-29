@@ -1,5 +1,5 @@
 (() => {
-  if (window.top !== window) return; // 只在顶层跑，跨 iframe 读同源子页
+  const isTop = window.top === window;
   if (window.__beisenHelper) return;
   window.__beisenHelper = true;
 
@@ -68,9 +68,10 @@
     if (!m) return null;
     return { done: m[1] === undefined && m[2] === undefined ? null : Number(m[1] || 0) + Number(m[2] || 0) / 60, need: Number(m[3]) };
   }
-  const VERSION = '1.0.21';
+  const VERSION = '1.0.22';
   let updateInfo = null;
   function render(status) {
+    if (!isTop && !document.querySelector('.active-course-ware')) return;
     if (!badge) {
       badge = document.createElement('div');
       badge.title = '按住可拖动';
@@ -178,6 +179,12 @@
         lastAdvanceAt = Date.now();
       }
       if (activeText) activeChapter = activeText;
+
+      // 顶层与播放框跨域（如 www.italent.cn 嵌 cloud.italent.cn）时，顶层读不到时长，
+      // 交给带目录的播放框实例干活，顶层只显示小窗，避免两边重复点击
+      const hasCrossFrame = [...document.querySelectorAll('iframe')].some((f) => { try { return !f.contentDocument; } catch (e) { return true; } });
+      if (isTop && hasCrossFrame && !study) return;
+      if (!isTop && !activeText) return; // 子框只在带左侧目录的那层动作，防与播放框重复点
 
       if (study && study.done !== null && study.done !== lastDone) {
         if (lastDone !== null && study.done < lastDone - 1) cooldown.delete('start:' + location.href); // 切到新一节

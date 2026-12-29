@@ -1,5 +1,5 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "download": "https://gh-proxy.com/https://raw.githubusercontent.com/cadenwang106-boop/beisen-helper/main/beisen-helper.zip",
-  "notes": "支持 italent.cn 全部子域名"
+  "notes": "跨域嵌套播放页也能读时长自动切节"
 }
